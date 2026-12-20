@@ -12,8 +12,11 @@ jobs:
         run: |
           chmod +x makelinux.sh
           ./makelinux.sh --pack --skip-samples --skip-tests
-          find .vs -name makemsix -type f
+          find .vs -name "makemsix" -o -name "libmsix*"
       - uses: actions/upload-artifact@v4
         with:
           name: makemsix
-          path: .vs/bin/makemsix
+          path: |
+            .vs/bin/makemsix
+            .vs/lib/libmsix.so*
+            .vs/bin/libmsix.so*
