@@ -1,0 +1,20 @@
+name: build
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: microsoft/msix-packaging
+          ref: master
+          submodules: recursive
+      - name: Build
+        run: |
+          chmod +x makelinux.sh
+          ./makelinux.sh --pack --skip-samples --skip-tests
+          find .vs -name makemsix -type f
+      - uses: actions/upload-artifact@v4
+        with:
+          name: makemsix
+          path: .vs/bin/makemsix
